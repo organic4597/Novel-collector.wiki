@@ -1,11 +1,11 @@
 ### Novel Collector
 
-- [홈](Home)
-- [설치](Installation)
-- [대시보드](Dashboard)
-- [CAPTCHA](CAPTCHA)
-- [업데이트·복구](Updates)
-- [문제 해결](Troubleshooting)
+- [홈](https://github.com/organic4597/Novel-collector/wiki)
+- [설치](https://github.com/organic4597/Novel-collector/wiki/Installation)
+- [대시보드](https://github.com/organic4597/Novel-collector/wiki/Dashboard)
+- [CAPTCHA](https://github.com/organic4597/Novel-collector/wiki/CAPTCHA)
+- [업데이트·복구](https://github.com/organic4597/Novel-collector/wiki/Updates)
+- [문제 해결](https://github.com/organic4597/Novel-collector/wiki/Troubleshooting)
 
 ---
 

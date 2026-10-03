@@ -32,4 +32,4 @@ npm start
 
 Linux 브라우저 의존성은 배포판별로 준비합니다. Rocky/RHEL에서 Debian 전용 의존성 설치 명령을 그대로 적용하지 않습니다.
 
-[전체 설치 매뉴얼](https://github.com/organic4597/Novel-collector/blob/main/docs/INSTALL.md) · [Dashboard](Dashboard)
+[전체 설치 매뉴얼](https://github.com/organic4597/Novel-collector/blob/main/docs/INSTALL.md) · [Dashboard](https://github.com/organic4597/Novel-collector/wiki/Dashboard)

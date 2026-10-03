@@ -4,9 +4,9 @@
 
 | 시작하기 | 운영하기 |
 |---|---|
-| [Installation — 설치](Installation) | [Updates — 업데이트·복구](Updates) |
-| [Dashboard — 대시보드](Dashboard) | [Troubleshooting — 문제 해결](Troubleshooting) |
-| [CAPTCHA — 자동·수동 확인](CAPTCHA) | [Source documentation — 상세 문서](https://github.com/organic4597/Novel-collector/tree/main/docs) |
+| [Installation — 설치](https://github.com/organic4597/Novel-collector/wiki/Installation) | [Updates — 업데이트·복구](https://github.com/organic4597/Novel-collector/wiki/Updates) |
+| [Dashboard — 대시보드](https://github.com/organic4597/Novel-collector/wiki/Dashboard) | [Troubleshooting — 문제 해결](https://github.com/organic4597/Novel-collector/wiki/Troubleshooting) |
+| [CAPTCHA — 자동·수동 확인](https://github.com/organic4597/Novel-collector/wiki/CAPTCHA) | [Source documentation — 상세 문서](https://github.com/organic4597/Novel-collector/tree/main/docs) |
 
 ## 핵심 기능
 
