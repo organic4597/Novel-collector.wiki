@@ -9,4 +9,4 @@
 
 ---
 
-[저장소](https://github.com/organic4597/Novel-collector) · [소스 문서](https://github.com/organic4597/Novel-collector/tree/main/docs)
+[저장소](https://github.com/organic4597/Novel-collector) · [develop 소스 문서](https://github.com/organic4597/Novel-collector/tree/develop/docs)

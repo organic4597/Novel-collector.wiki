@@ -6,9 +6,11 @@
 |---|---|
 | [Installation — 설치](https://github.com/organic4597/Novel-collector/wiki/Installation) | [Updates — 업데이트·복구](https://github.com/organic4597/Novel-collector/wiki/Updates) |
 | [Dashboard — 대시보드](https://github.com/organic4597/Novel-collector/wiki/Dashboard) | [Troubleshooting — 문제 해결](https://github.com/organic4597/Novel-collector/wiki/Troubleshooting) |
-| [CAPTCHA — 자동·수동 확인](https://github.com/organic4597/Novel-collector/wiki/CAPTCHA) | [Source documentation — 상세 문서](https://github.com/organic4597/Novel-collector/tree/main/docs) |
+| [CAPTCHA — 자동·수동 확인](https://github.com/organic4597/Novel-collector/wiki/CAPTCHA) | [Source documentation — develop 문서](https://github.com/organic4597/Novel-collector/tree/develop/docs) |
 
 ## 핵심 기능
+
+Windows와 Linux 모두 `node run.mjs`로 실행합니다. Linux 서비스는 같은 파일에 `--no-setup`을 사용합니다.
 
 - 최대 두 작업, 작품 내부 회차 순차 처리
 - TXT/EPUB·묶음 다운로드와 로컬 보관

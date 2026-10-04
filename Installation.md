@@ -1,35 +1,44 @@
-# 설치
+# Windows/Linux 공통 실행
 
 ## 준비
 
-Node.js 22+, Python 3.9+, Git, Chromium과 운영체제 브라우저 라이브러리를 준비합니다.
+Node.js 22 이상(포함된 npm)과 Python 3.9~3.12 또는 uv를 준비합니다. Python 3.11을 권장합니다. 개발 소스는 **develop** 브랜치에 있습니다.
 
 ```sh
-git clone https://github.com/organic4597/Novel-collector.git
+git clone --branch develop https://github.com/organic4597/Novel-collector.git
 cd Novel-collector
-npm ci
-npx playwright install chromium
-uv venv --python python3 .venv-captcha
-uv pip install --python .venv-captcha/bin/python -r requirements-captcha.txt
-npm start
+node run.mjs
 ```
 
-기본 주소는 `http://127.0.0.1:8788`입니다. 로컬 `secrets/admin-login.txt`에서 초기 비밀번호를 확인하여 로그인하고 설정에서 변경합니다. 사이트 자동 로그인 계정과 PIN은 대시보드에서 별도로 등록합니다.
+Windows PowerShell·명령 프롬프트와 Linux 터미널에서 같은 파일·명령을 사용합니다. 실행기는 부족한 npm 런타임 패키지·독립 Python/OpenCV 환경·Chromium을 준비하고 서버를 시작합니다. Node·Python/uv 자체와 Linux 운영체제의 브라우저 공유 라이브러리는 사전에 준비합니다.
 
-## 서비스
+```powershell
+node "C:\Novel Collector\run.mjs"
+```
 
-`deploy/novel-collector.service`는 `/opt/novel-collector`와 전용 사용자 `novelcollector`를 기준으로 한 템플릿입니다. 경로·브라우저 cache·쓰기 권한을 맞춘 뒤 systemd에 등록합니다.
+기본 주소는 `http://127.0.0.1:8788`입니다. 로컬 `secrets/admin-login.txt`의 초기 비밀번호로 로그인하고 설정에서 변경합니다. 사이트 계정과 PIN은 대시보드에서 별도 등록합니다.
 
-| 환경값 | 용도 |
+## 옵션
+
+| 명령 | 동작 |
 |---|---|
-| HOST / PORT | 기본 loopback / 8788 |
-| BROWSER_PATH | 실제 Chromium 실행 파일 |
-| PROFILE_DIR | 현재 설치의 브라우저 프로필 |
-| CAPTCHA_PYTHON | 기본 `.venv-captcha/bin/python` |
-| CAPTCHA_MIN_SCORE / CAPTCHA_MIN_MARGIN | 평가한 분석 임계값 |
+| `node run.mjs` | 필요 환경 준비 후 실행 |
+| `node run.mjs --setup` | 준비만 수행 |
+| `node run.mjs --check` | 설치·서버 시작 없이 점검 |
+| `node run.mjs --no-setup` | 준비된 서버 실행 (서비스용) |
+| `node run.mjs --test-images` | Python 이미지 테스트 |
 
-이미지 임계값 미설정은 제출 보류입니다. 시험 프로필 `0.85`/`0.12`를 운영 정확도 보장값으로 해석하지 마세요. 실제 표본을 평가한 뒤 적용합니다. 자동 시도 한도는 5회입니다.
+Windows의 Python 경로는 `.venv-captcha/Scripts/python.exe`, Linux는 `.venv-captcha/bin/python`입니다. 명시한 BROWSER_PATH·PROFILE_DIR·CAPTCHA_PYTHON·HOST·PORT는 유지합니다. 현재 설치의 DB·계정·프로필을 다른 설치에서 가져오지 않습니다.
 
-Linux 브라우저 의존성은 배포판별로 준비합니다. Rocky/RHEL에서 Debian 전용 의존성 설치 명령을 그대로 적용하지 않습니다.
+## Linux 서비스
 
-[전체 설치 매뉴얼](https://github.com/organic4597/Novel-collector/blob/main/docs/INSTALL.md) · [Dashboard](https://github.com/organic4597/Novel-collector/wiki/Dashboard)
+`deploy/novel-collector.service`는 일반 설치 경로 `/opt/novel-collector`와 전용 사용자 `novelcollector`의 템플릿입니다. 서비스도 같은 실행기를 사용합니다.
+
+```ini
+[Service]
+ExecStart=/usr/bin/node /opt/novel-collector/run.mjs --no-setup
+```
+
+서비스 사용자 권한과 쓰기 폴더를 준비하고 설치 전에 `--setup`, `--check`를 수행합니다. 서비스 시작은 npm·Python 설치를 반복하지 않습니다. 기존 서비스에는 ExecStart 연결 drop-in을 추가할 수 있습니다.
+
+[전체 설치 매뉴얼 — develop](https://github.com/organic4597/Novel-collector/blob/develop/docs/INSTALL.md) · [Dashboard](https://github.com/organic4597/Novel-collector/wiki/Dashboard)

@@ -6,9 +6,10 @@
 
 ```sh
 git status --short
+git switch develop
 git pull --ff-only
 npm ci
-uv pip install --python .venv-captcha/bin/python -r requirements-captcha.txt
+node run.mjs --setup
 npm run test:captcha
 npm run test:captcha:images
 sudo systemctl restart novel-collector.service
@@ -18,4 +19,4 @@ sudo systemctl restart novel-collector.service
 
 재개 시 검증된 저장 목차와 정상 본문을 사용합니다. 데이터 삭제나 `reset --hard`를 일반 업데이트 절차로 사용하지 않습니다.
 
-[전체 업데이트 문서](https://github.com/organic4597/Novel-collector/blob/main/docs/UPDATE.md)
+[전체 업데이트 문서 — develop](https://github.com/organic4597/Novel-collector/blob/develop/docs/UPDATE.md)
